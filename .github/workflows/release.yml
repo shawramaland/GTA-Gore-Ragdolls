@@ -1,0 +1,67 @@
+name: Package GTA Gore and Ragdolls v0.84
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/release.yml']
+
+permissions:
+  contents: read
+
+jobs:
+  release:
+    # Publish this version once from the reviewed setup commit. Manual retries
+    # are confined to the main branch and cannot overwrite a published tag.
+    if: >-
+      github.repository == 'shawramaland/GTA-Gore-Ragdolls' &&
+      github.ref == 'refs/heads/main' &&
+      (github.event_name == 'workflow_dispatch' || github.event.before == '339c076d16c0e4209ca029c8217062df069a5858')
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Check the shipped files and build the player ZIP
+        shell: bash
+        run: |
+          set -euo pipefail
+          for target in 'GTA III/GTAIII' 'Vice City/ViceCity'; do
+            game="${target%/*}"
+            prefix="${target#*/}"
+            for ext in asi ini; do
+              test -s "Install/$game/${prefix}Ragdoll.$ext"
+            done
+          done
+          git archive --format=zip --output=GTA-Gore-Ragdolls-v0.84.zip HEAD -- Install START-HERE.txt LICENSE Documentation/LICENSES.txt
+          unzip -tq GTA-Gore-Ragdolls-v0.84.zip
+          unzip -Z1 GTA-Gore-Ragdolls-v0.84.zip > contents.txt
+          if grep -Eiq '(^Source/|^Pictures/|[.](mp3|wav|exe|dll)$)' contents.txt; then
+            echo 'The package contains unexpected files.'
+            exit 1
+          fi
+      - name: Publish the player download
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          cat > release-notes.md <<'NOTES'
+          **Download `GTA-Gore-Ragdolls-v0.84.zip` under Assets.** The player package includes both games' plugins, settings and a plain text setup guide.
+
+          Physical reactions, wounds and blood. Effects start automatically. Contains graphic violence.
+
+          **Requirements** — GTA Vice City or GTA III, classic English Windows PC 1.0, and a [32-bit ASI loader](https://github.com/ThirteenAG/Ultimate-ASI-Loader/releases/download/Win32-latest/dinput8-Win32.zip). The original Vice City characters work as they are.
+
+          **GTA III** — Skinned models are optional. Ragdolls support the original jointed models and compatible skinned models.
+
+          Extract the ZIP and open `START-HERE.txt`. Copy the contents of `Install/Vice City` beside `gta-vc.exe` or `Install/GTA III` beside `gta3.exe`. Back up existing files first.
+
+          [Installation and troubleshooting](https://github.com/shawramaland/GTA-Gore-Ragdolls#install)
+          NOTES
+          gh release create v0.84 GTA-Gore-Ragdolls-v0.84.zip \
+            --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" \
+            --title "GTA Gore and Ragdolls v0.84" --notes-file release-notes.md
