@@ -1,0 +1,239 @@
+Classic Ragdolls v0.84
+GTA III and Vice City, classic Windows English 1.0, 32-bit ASI loader
+
+Upgrade
+Close the game. Back up the old plugin outside the game folder.
+Replace GTAIIIRagdoll.asi in GTA III and ViceCityRagdoll.asi in Vice City.
+Keep each game's existing INI. For a new install, copy both files from the
+matching game folder. Use one copy of the plugin per game.
+
+New in v0.84
+GTA III: headshots. The people of Skin and Bones have a head that is not part
+of the body, and the mod did not know it. A shot in the head left no hole, or
+one on the shoulder, and a head never came off. Both work now, with a wound on
+the neck and under the head. A severed arm keeps its hand.
+Both games: every hit gets its hole, also when the man has already rolled away
+from where the bullet hit him. Some holes never appeared before.
+Both games: the pause of about 1.5 seconds right after loading the game should
+be gone or much shorter. New log line with the times: "Start: settings ...".
+No new settings, an older INI works as it is. The look of the blood is the same.
+Not played yet, so keep v0.83 as a backup.
+
+New in v0.83, both games
+Shots go where the gun points. A man who stumbles or falls after a hit keeps
+shooting, but the game aimed from the pose he would have without the mod. The
+bullet flew straight at you while his arm pointed at the sky. Now it leaves
+the muzzle and follows the barrel, with its trail and its hole in the wall.
+A gun that is on target keeps the game's own aim, with the same range and
+spread. You, mission people and men in vehicles are not touched.
+Log line: "Shots while stumbling or falling".
+No new settings, an older INI works as it is. The blood is unchanged.
+This version has not been run in the games yet, so keep v0.82 as a backup.
+
+New in v0.82, GTA III
+Blood on the ground no longer turns into coloured pixels. The mod sends blood
+to the graphics card in large groups since v0.77. GTA III takes 10000 corner
+numbers in one go; with more it reads the wrong bytes as the colour. That is
+why the first drops looked right and the rest did not. The groups are now cut
+to fit. Vice City takes 65535, never had this, and works as in v0.81.
+Nothing about the look of the blood has changed. No new settings.
+This version has not been run in the games yet, so keep v0.81 as a backup.
+
+New in v0.81, both games
+Bullet holes stay. The holes, stains and streams on NPCs were carried by 11
+stiff body parts while the clothes bend with 24 bones, so a hole slid under
+the shirt or trousers as soon as the man moved. They now follow the clothes
+exactly, as they already did on Tommy.
+Every shot gets a hole. About one shot in nine found no place on the clothes
+and left only the drops. The hole now goes where the line of the bullet meets
+the clothes, and to the nearest cloth if the line passes beside them.
+Up to 12 holes a body (WoundsPerBody in [Gore], 1 to 16), it was 8. When it is
+full, the hole right beside the new one goes first.
+The look of the blood is unchanged. An older INI works as it is.
+This version has not been run in the games yet, so keep v0.80 as a backup.
+
+New in v0.80, both games
+Crash fixed. A body that slipped off an edge without a floor under it could
+travel off the map, and the game crashes when it is asked about places out
+there. Nothing is asked about them any more, and such a body is let go.
+Nothing else is different and there are no new settings.
+This version has not been run in the games yet, so keep v0.78 as a backup.
+
+New in v0.79, both games
+More falling. Somebody who survives a shot stumbles, fights for balance and
+goes down more often than not. The weaker he is, the more often.
+A bullet pushes people who are crouching, bent over or already falling.
+Bodies no longer stay stuck. Arms and legs caught in a wall, ledge or table
+come free. A body leaning on something counts as lying still, so it gets up.
+Before Tommy or an NPC gets up next to a car or in a wall, he is moved to
+free ground beside it. The game refuses to stand him up otherwise, and that
+is what left Tommy on the ground.
+The blood is unchanged.
+
+[Euphoria]
+LivingFallPercent=70    0 to 100. How often survivors go down. 0 = v0.78.
+BulletPushPercent=100   0 to 200. The push on crouching people. 0 = v0.78.
+Both are on by default, even with an older INI.
+This version has not been run in the games yet, so keep v0.78 as a backup.
+
+New in v0.78, both games
+Crash fixed. v0.77 could crash when somebody was hit, because of a faster
+compiler setting that wants memory laid out in a way Windows does not
+promise. Do not use v0.77.
+Lost FPS fixed. v0.77 looked up the camera again for every drop of blood that
+was behind you, up to 3200 times per frame. Your log shows 13 to 31 ms per
+frame for it. The same slow check ran for every bone of every body on
+screen, in all older versions too. Both are gone.
+The log file stays open instead of being opened and closed for every line.
+The blood looks the same.
+The log has a new line, "Frame time 5s": the real FPS, and how much of the
+time this plugin takes.
+Nothing new in the INI. This version has not been run in the games yet, so
+keep v0.76 as a backup.
+
+New in v0.77, both games
+Faster, same look. The blood on the ground, the wounds on bodies and the
+liquid itself cost much less time, mainly in big fights with many bodies.
+The blood pictures are made while the game loads, not at the first shot.
+Blood outside the view is not drawn. Pools further than 40 metres away stop
+flowing. When many wounds are visible, far bodies lose their fine detail
+earlier than near ones.
+Nothing new in the INI. This version has not been run in the games yet, so
+keep v0.76 as a backup.
+
+New in v0.76, both games
+One body, one pool. In v0.75 the game's own corpse pool was turned into
+liquid as well, so most bodies got two. Now all wounds of a body feed one
+pool, and the game's pool only counts for a body without a wound of its own.
+On a slope the blood stays under the body and runs down in streams from
+there. It no longer slides away as a whole.
+Every bullet that hits throws blood on the ground: heavy splashes and drops
+away behind the victim, finer drops to all sides. Bigger drops on walls too.
+Footprints: step in wet blood and you leave shoe prints, left and right, in
+time with your steps, weaker with each one. Everybody else does too.
+Less work for the game when many old pools lie around.
+[Gore] HitSprayPercent and BloodAmountPercent change the splashes too.
+Nothing new in the INI. This version has not been run in the games yet, so
+keep v0.75 as a backup. "Fluid blood 5s" in the log now counts pools,
+splashes and shoe prints.
+
+New in v0.75, both games
+Blood on the ground is a real liquid. It comes out where the wound is,
+spreads, joins other pools, runs downhill and over kerbs, soaks into the
+asphalt, turns dark and dries. Spray leaves single drops, and runs down
+walls. The game's own blood stickers, bloody footprints and growing pools
+under bodies are turned into the same liquid.
+
+[Gore]
+FluidBlood=1            On by default, even with an older INI.
+                        0 = the picture pools of v0.74.
+BloodDrySeconds=75      How long a deep pool stays wet.
+
+This version has not been run in the games yet. Keep v0.74 as a backup.
+The log has a line "Fluid blood 5s" with the amount and the time it takes.
+
+New in v0.74
+Vice City crash guard. Two logs ended in the same crash: a character or
+vehicle with an invalid position. The plugin now puts back the last good
+position and keeps the game running. It logs "Motion guard" with the model
+and the bad value, so please send the log if you see that line. The cause is
+not known yet. Nothing else changed. GTA III plays the same as v0.73.
+
+New in v0.73
+All of this is on by default, even with an older INI. 0 switches a key off.
+
+[Gore]
+BloodStreams=1          Blood runs down the clothes and finds a new way
+                        down when the body turns or lies down.
+LiquidDrops=1           Drops fall from wounds, hands, sleeves and hems
+                        and land in the ground pools.
+ArterialSpurts=1        Some wounds pump with a slowing heartbeat.
+BloodAmountPercent=150  50 to 250. How much moving blood there is.
+
+[Euphoria]
+DropToKnees=1           Some dying NPCs sink to their knees first.
+BraceOnWalls=1          A body staggering into a wall puts a hand on it.
+
+Moving blood is for NPCs only, not the player. Sixteen bodies can be
+simulated at once instead of twelve. Fine wound detail is skipped beyond
+17 metres, and thin blood runs beyond 38 metres, to save frame time.
+
+With DropToKnees and BraceOnWalls at 0 the body physics is the same as
+v0.72. This version has not been run in the games yet. Keep v0.72 as a
+backup.
+
+New in v0.72
+All of this is on by default, even with an older INI ([Euphoria] keys).
+
+DyingPercent=100   Fatally shot NPCs keep moving on the ground for a few
+                   seconds: hold the wound, draw the legs, roll over,
+                   weaken, go still. 0 is off, 200 is twice as long.
+DyingCrawl=1       Some of those face down drag themselves a little.
+LongStaggers=1     About a third stay on their feet much longer.
+
+Twelve bodies can be simulated at once instead of eight. A bullet wound
+gets a fourth try at finding the clothes it hit. An NPC whose bones cannot
+be read for one frame is tried again instead of losing its ragdoll.
+
+With the three keys at 0 the body physics is the same as v0.71.
+
+New in v0.71
+Both games use the new options automatically, even with an older INI.
+Change these keys under [Euphoria] and restart if you want to compare.
+
+WoundedFire=1
+In free roam, an armed NPC already targeting you when you hit them
+can try one shot while staggering or on the ground. The game controls
+ammo, damage and whether the shot fires. A gun-arm hit, a blocked line
+of sight or a lost weapon can prevent the shot. This needs Enabled,
+PhysicalStagger, LivingStagger and WoundedAim. Use WoundedFire=0 for
+aiming only. Missions keep the existing combat behaviour.
+
+MomentumRoll=1
+Fast landings can carry the body over a shoulder as it slows down.
+Existing stunt entry rules still apply. GTA III keeps its normal
+vehicle exits. Vice City can use the existing crash ejection.
+
+JointRecovery=1
+The get-up transition keeps the limbs connected as the body turns.
+
+Set these three options to 0 for the v0.70 response. Blood effects,
+control keys and game versions are unchanged. Do not install any
+San Andreas files in GTA III or Vice City.
+
+Adaptive reactions
+The new controller is on by default in both games. Try a side hit on a
+walking NPC, then a second hit during a stumble. A wounded leg can still
+give way while the hands respond to the next hit. A runner can reach for
+the ground briefly if the game catches the stride between footfalls.
+
+To disable step redirection and knee unloading, use AdaptiveReactions=0.
+Set it to 1 or remove that line to turn the new controller back on.
+Keep Enabled=1, PhysicalStagger=1 and LivingStagger=1 for living NPCs.
+Scripted characters and the player retain their existing protections.
+
+Look for v0.73 loaded and Reaction options in the log.
+
+Ground blood
+The default settings let wounds feed an irregular pool. The original
+death texture becomes a faint contact shadow. A settled body cannot
+emit mod drip particles. New impacts still produce spray.
+
+Keep these settings under [Gore] for the new look. Missing keys already
+use these defaults. Restart the game after any INI change.
+
+LiquidBlood=1
+GrowingBloodPools=1
+NativeBloodTextures=1
+SlowBleeding=1
+BleedRatePercent=50
+HitSprayPercent=200
+
+GTA III also uses GTAIIIGraphicsMode=1. This keeps private replacement
+art. Mode 2 disables custom gore to help isolate graphics crashes.
+If needed, NativeBloodTextures=0 keeps the stock death sprite.
+
+To check ground blood, try one shot, wait for the body to settle, then
+fire once more. The pool should continue growing between impacts. A new
+hit should create one burst.
+The World blood 5s lines count ground-only drops and skipped bursts.

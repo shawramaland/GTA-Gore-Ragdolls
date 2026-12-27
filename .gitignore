@@ -1,0 +1,8 @@
+# Your own songs and things the games write stay out of the repository.
+*.wav
+*.mp3
+*.vian
+*.log
+*.trf
+*.o
+desktop.ini

@@ -1,0 +1,21 @@
+Gore and Ragdolls  |  Classic Ragdolls v0.84
+
+GTA III and Vice City  |  Classic English PC 1.0
+Requires a working 32-bit ASI loader. Neither game is included.
+
+Extract this ZIP, close the game and back up any matching files outside
+the game folder. For each game you want to use, follow these steps.
+
+1. Copy the .asi and .ini from the folder for your game.
+   Install\GTA III       goes next to gta3.exe
+   Install\Vice City     goes next to gta-vc.exe
+   Install only one copy of the plugin per game.
+
+2. Start the game. If upgrading with custom settings, you can keep your
+   current INI. Keep the old ASI outside the game directory.
+
+See Documentation for the mod guide and controls.
+
+This mod can be installed independently. Keep Source and Documentation
+outside the game directory. To remove the mod, remove only the files you
+added and restore the files you backed up.
