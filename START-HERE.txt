@@ -1,0 +1,66 @@
+GTA Gore and Ragdolls   |   v0.84   |   CLASSIC WINDOWS PC
+https://github.com/shawramaland/GTA-Gore-Ragdolls
+
+Contains graphic violence.
+
+1. CHECK YOUR GAME
+   Use the English PC 1.0 executable for Vice City or GTA III.
+   The Definitive Edition, mobile and console versions are unsupported.
+   Start the unmodified game once. Close it and back up any files you
+   plan to replace, including custom settings. Keep backups elsewhere.
+
+2. INSTALL ONE 32-BIT ASI LOADER PER GAME
+   If ASI mods already work, keep your current loader. Otherwise download
+   Ultimate ASI Loader for Win32 (x86), even on 64-bit Windows.
+   https://github.com/ThirteenAG/Ultimate-ASI-Loader/releases/download/Win32-latest/dinput8-Win32.zip
+   Extract dinput8.dll beside gta-vc.exe or gta3.exe. If this DLL already
+   exists, check your existing mods before replacing it.
+   Loader guide
+   https://github.com/ThirteenAG/Ultimate-ASI-Loader
+   Gang Wars, Gore and Ragdolls, and Emotes share one loader. CLEO and Mod
+   Loader are not required
+   by GTA Gore and Ragdolls. Games and third-party dependencies are separate.
+
+3. CHECK THE CHARACTER MODELS
+   Vice City works with the original characters.
+   GTA III - Skinned models are optional. Ragdolls support the original
+   jointed models and compatible skinned models.
+   One option is Skin and Bones 3.0. Follow its included guide for
+   III_Anim.asi and compatible character models. Back up game archives
+   before changing them. Test the game before adding another mod.
+   https://libertycity.net/files/gta-3/114469-skin-and-bones-v3.0-v2.0.html
+
+4. EXTRACT THE ZIP AND CHOOSE YOUR GAME
+   Open Install and copy the CONTENTS of one game folder as follows.
+
+   Vice City   Install\Vice City -> folder containing gta-vc.exe
+     ViceCityRagdoll.asi
+     ViceCityRagdoll.ini
+
+   GTA III     Install\GTA III -> folder containing gta3.exe
+     GTAIIIRagdoll.asi
+     GTAIIIRagdoll.ini
+
+   Keep one copy of the matching ASI per game. Leave the outer Install
+   folder outside the game. Repeat for the other game if you own both.
+
+5. TEST IN FREE ROAM
+   Load a free-roam save and check a normal NPC fall or a hit. Effects
+   start automatically. To verify loading without hurting an NPC, open the
+   log after playing and look for v0.84 loaded.
+
+   Some mission characters keep their scripted movement. Test in free roam.
+   J, F9, F7 and Shift+J are debug tests that can kill a nearby NPC. F10
+   clears stored poses and gore effects.
+
+   Look beside the ASI for ViceCityRagdoll.log or GTAIIIRagdoll.log.
+   If there is no new log, verify the loader, plugin location, logging
+   and folder write access. Check that Windows shows file extensions.
+   An unsupported executable message means you need the matching English
+   PC 1.0 build. Changing the display language does not change the build.
+
+6. UPDATING OR REMOVING
+   Close the game. Move the old ASI out of the game directory before
+   updating. Back up your INI. To uninstall, remove
+   only the files you added for this mod and restore your backups.
+   Keep any loader or character pack that other mods still use.
