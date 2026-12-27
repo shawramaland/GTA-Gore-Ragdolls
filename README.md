@@ -4,7 +4,7 @@ Physical ragdolls and blood for GTA III and Vice City. Version 0.84.
 
 > This mod shows graphic violence.
 
-**[Download ZIP](https://github.com/shawramaland/GTA-Gore-Ragdolls/archive/refs/heads/main.zip)** · [Install](#install) · [Controls](#keys) · [Troubleshooting](#troubleshooting)
+**[Download v0.84 for both games (ZIP)](https://github.com/shawramaland/GTA-Gore-Ragdolls/releases/download/v0.84/GTA-Gore-Ragdolls-v0.84.zip)** · [Install](#install) · [Controls](#keys) · [Troubleshooting](#troubleshooting)
 
 ![Vice City: gang members falling in a shootout](Pictures/vice-city.gif)
 
@@ -40,7 +40,7 @@ For optional GTA III character upgrades, see [Skin and Bones 3.0](https://libert
 
 ### 4. Copy the files
 
-1. [Download the mod ZIP](https://github.com/shawramaland/GTA-Gore-Ragdolls/archive/refs/heads/main.zip) and choose **Extract All** in Windows.
+1. [Download the mod ZIP](https://github.com/shawramaland/GTA-Gore-Ragdolls/releases/download/v0.84/GTA-Gore-Ragdolls-v0.84.zip) and choose **Extract All** in Windows.
 2. Find `Install` inside the extracted files. Open the folder for your game.
 3. Copy **everything inside that game folder** beside the executable. Leave the outer `Install` folder outside the game. If you own both games, repeat with the other folder.
 
