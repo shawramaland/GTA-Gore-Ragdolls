@@ -4,7 +4,11 @@ Physical ragdolls and blood for GTA III and Vice City. Version 0.84.
 
 > This mod shows graphic violence.
 
-<!-- pictures -->
+![Vice City: gang members falling in a shootout](Pictures/vice-city.gif)
+
+![GTA III: a rocket hits a van and the men next to it](Pictures/gta-iii.gif)
+
+*Recorded in the games.*
 
 - People stumble, catch themselves, hold on to walls, go down on their knees or fall, depending on where and how hard they are hit.
 - Someone who is falling keeps shooting, and the bullets go where his gun really points.
