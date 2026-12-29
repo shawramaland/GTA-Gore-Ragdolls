@@ -6,6 +6,7 @@ Contains graphic violence.
 1. CHECK YOUR GAME
    Use the English PC 1.0 executable for Vice City or GTA III.
    The Definitive Edition, mobile and console versions are unsupported.
+   Ragdolls work with the original characters in both games.
    Start the unmodified game once. Close it and back up any files you
    plan to replace, including custom settings. Keep backups elsewhere.
 
@@ -17,20 +18,8 @@ Contains graphic violence.
    exists, check your existing mods before replacing it.
    Loader guide
    https://github.com/ThirteenAG/Ultimate-ASI-Loader
-   Gang Wars, Gore and Ragdolls, and Emotes share one loader. CLEO and Mod
-   Loader are not required
-   by GTA Gore and Ragdolls. Games and third-party dependencies are separate.
 
-3. CHECK THE CHARACTER MODELS
-   Vice City works with the original characters.
-   GTA III - Skinned models are optional. Ragdolls support the original
-   jointed models and compatible skinned models.
-   One option is Skin and Bones 3.0. Follow its included guide for
-   III_Anim.asi and compatible character models. Back up game archives
-   before changing them. Test the game before adding another mod.
-   https://libertycity.net/files/gta-3/114469-skin-and-bones-v3.0-v2.0.html
-
-4. EXTRACT THE ZIP AND CHOOSE YOUR GAME
+3. EXTRACT THE ZIP AND CHOOSE YOUR GAME
    Open Install and copy the CONTENTS of one game folder as follows.
 
    Vice City   Install\Vice City -> folder containing gta-vc.exe
@@ -44,7 +33,7 @@ Contains graphic violence.
    Keep one copy of the matching ASI per game. Leave the outer Install
    folder outside the game. Repeat for the other game if you own both.
 
-5. TEST IN FREE ROAM
+4. TEST IN FREE ROAM
    Load a free-roam save and check a normal NPC fall or a hit. Effects
    start automatically. To verify loading without hurting an NPC, open the
    log after playing and look for v0.84 loaded.
@@ -59,8 +48,8 @@ Contains graphic violence.
    An unsupported executable message means you need the matching English
    PC 1.0 build. Changing the display language does not change the build.
 
-6. UPDATING OR REMOVING
+5. UPDATING OR REMOVING
    Close the game. Move the old ASI out of the game directory before
    updating. Back up your INI. To uninstall, remove
    only the files you added for this mod and restore your backups.
-   Keep any loader or character pack that other mods still use.
+   Keep the ASI loader if other mods still use it.
