@@ -2,6 +2,7 @@ struct GoreSettings {
     bool enabled=true,blood=true,dismember=true,woundCaps=true,postmortem=true;
     bool wallSplatter=true,growingPools=true,liquidBlood=true,fluidBlood=true;
     bool bloodStreams=true,liquidDrops=true,spurts=true;   // v0.73
+    bool tornBlood=true;   // v0.85
     float bloodAmount=1.5f;
     unsigned bloodDrySeconds=75;
     unsigned maxBloodDecals=160,bloodDecalSeconds=180,hitSprayPercent=200;
@@ -128,6 +129,7 @@ void loadGoreSettings() {
     goreSettings.bloodStreams=GetPrivateProfileIntA("Gore","BloodStreams",1,path)!=0;
     goreSettings.liquidDrops=GetPrivateProfileIntA("Gore","LiquidDrops",1,path)!=0;
     goreSettings.spurts=goreSettings.liquidDrops && GetPrivateProfileIntA("Gore","ArterialSpurts",1,path)!=0;
+    goreSettings.tornBlood=GetPrivateProfileIntA("Gore","TornBlood",1,path)!=0;
     goreSettings.bloodAmount=std::clamp(GetPrivateProfileIntA("Gore","BloodAmountPercent",150,path),50u,250u)*.01f;
     goreSettings.bloodDrySeconds=std::clamp(GetPrivateProfileIntA("Gore","BloodDrySeconds",75,path),10u,300u);
     goreSettings.growingPools=GetPrivateProfileIntA("Gore","GrowingBloodPools",1,path)!=0;
@@ -156,8 +158,8 @@ void loadGoreSettings() {
         char info[180];
         std::snprintf(info,sizeof(info),"Liquid blood enabled: 6 pool shapes, downhill spread, progressive wall runs, %u s base drying.\r\n",goreSettings.bloodDrySeconds);
         log(info);
-        std::snprintf(info,sizeof(info),"Moving blood: streams %d, falling drops %d, spurts %d, amount %.0f%%.\r\n",
-            goreSettings.bloodStreams,goreSettings.liquidDrops,goreSettings.spurts,goreSettings.bloodAmount*100.f);
+        std::snprintf(info,sizeof(info),"Moving blood: streams %d, falling drops %d, spurts %d, amount %.0f%%, torn limbs and blasts %d.\r\n",
+            goreSettings.bloodStreams,goreSettings.liquidDrops,goreSettings.spurts,goreSettings.bloodAmount*100.f,goreSettings.tornBlood);
         log(info);
     }
     goreSettings.playerWounds=GetPrivateProfileIntA("Gore","PlayerWounds",1,path)!=0;

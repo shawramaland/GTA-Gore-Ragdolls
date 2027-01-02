@@ -10,7 +10,7 @@ struct FluidStats {unsigned pours=0,drops=0,smears=0,walls=0,stock=0,sprays=0,bo
 // v0.76: one body, one pool. Every wound, and the pool the game itself lets
 // grow under a corpse, feeds the same spot.
 struct BodyLoss {int owner=-1;float poured=0;std::uint32_t time=0,seen=0;bool pooled=false,wounded=false;btVector3 pool{0,0,0};};
-std::array<BodyLoss,64> bodyLoss;
+std::array<BodyLoss,192> bodyLoss;      // v0.85: torn-off pieces have one each
 std::array<ragdoll::ShoePrint,420> shoePrints;
 unsigned nextShoePrint=0;
 
@@ -102,7 +102,7 @@ void bleedBody(int owner,const btVector3& point,std::uint32_t now,bool wound,std
         if(now-b.time<4000u){++fluidStats.elsewhere;return;}
         b.pool=point;
     }
-    const float whole=.00125f*std::clamp(goreSettings.bloodAmount/1.5f,.35f,2.2f)*(wound ? 1.f : .55f);
+    const float whole=.00125f*ragdoll::pieceShare(owner)*std::clamp(goreSettings.bloodAmount/1.5f,.35f,2.2f)*(wound ? 1.f : .55f);
     const float gap=b.pooled ? std::min(1.2f,(now-b.seen)*.001f) : .45f;
     if(!b.pooled){b.pooled=true;b.pool=point;++fluidStats.bodies;}
     b.time=b.seen=now;

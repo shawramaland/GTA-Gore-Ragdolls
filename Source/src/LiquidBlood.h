@@ -59,7 +59,7 @@ struct LiquidDrop {
 struct LiquidLanding { btVector3 point{0,0,0}, velocity{0,0,0}; float radius = 0; };
 class LiquidDrops {
 public:
-    static constexpr unsigned capacity = 220, maxLandings = 16;
+    static constexpr unsigned capacity = 460, maxLandings = 16;
     void clear() { for (auto& d : drops_) d.active = false; landed_ = 0; }
     // A drop gathers at the wound for a moment, then falls.
     void drip(const btVector3& point, float floor, float scale, std::uint32_t seed);
@@ -67,6 +67,8 @@ public:
     void burst(const btVector3& point, const btVector3& direction, float floor, float strength, float scale, std::uint32_t seed);
     // One heartbeat of an arterial wound.
     void spurt(const btVector3& point, const btVector3& outward, const btVector3& carried, float floor, float strength, float scale, std::uint32_t seed);
+    // One drop that a flying piece leaves behind, already moving.
+    void shed(const btVector3& point, const btVector3& velocity, float floor, float scale, std::uint32_t seed);
     void advance(float seconds);
     unsigned active() const;
     unsigned landings() const { return landed_; }

@@ -1,4 +1,4 @@
-Classic Ragdolls v0.84
+Classic Ragdolls v0.85
 GTA III and Vice City, classic Windows English 1.0, 32-bit ASI loader
 
 Upgrade
@@ -6,6 +6,18 @@ Close the game. Back up the old plugin outside the game folder.
 Replace GTAIIIRagdoll.asi in GTA III and ViceCityRagdoll.asi in Vice City.
 Keep each game's existing INI. For a new install, copy both files from the
 matching game folder. Use one copy of the plugin per game.
+
+New in v0.85, both games
+Explosions are bloody now. Through v0.84 a blast never told the blood system
+that it had hit anybody: a GTA III log shows ten people blown up within five
+seconds with 0 splashes on the floor and 0 on the walls. And each body had one
+pool, so a piece that flew more than a metre away from it lay there dry.
+Now a blast splashes the ground and walls round the victim, every torn-off
+piece leaves drops behind it in the air, splats where it lands and bleeds a
+small pool of its own, and one stump of the body pumps for a few seconds.
+New in the INI under [Gore]: TornBlood=1, 0 is as before. An old INI works too.
+Log line: "Torn blood 5s".
+Not played yet, so keep v0.84 as a backup.
 
 New in v0.84
 GTA III: headshots. The people of Skin and Bones have a head that is not part

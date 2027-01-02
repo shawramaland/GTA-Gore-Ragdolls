@@ -312,6 +312,15 @@ void LiquidDrops::spurt(const btVector3& point, const btVector3& outward, const 
     }
 }
 
+void LiquidDrops::shed(const btVector3& point, const btVector3& velocity, float floor, float scale, std::uint32_t seed) {
+    if (!finite(point) || !finite(velocity) || velocity.length2() > 60.f * 60.f) return;
+    auto* d = take(); if (!d) return;
+    Dice dice(seed);
+    const float heavy = dice.roll();
+    d->position = point; d->velocity = velocity; d->floor = floor; d->seed = seed; d->lead = true;
+    d->radius = (.0052f + .0070f * heavy * heavy) * std::sqrt(std::clamp(scale, .5f, 2.f));
+}
+
 void LiquidDrops::advance(float seconds) {
     if (!(seconds > 0.f)) return;
     seconds = std::min(seconds, .10f);

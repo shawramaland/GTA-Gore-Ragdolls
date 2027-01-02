@@ -203,6 +203,7 @@ void updateLiquidDrops(std::uint32_t now) {
     }
     liquidDrops.clearLandings();
 }
+void reportTornBlood(std::uint32_t now);
 void updateWorldBlood(std::uint32_t now) {
     if(customReactionsBlocked() || !goreRwLive() || !goreSettings.enabled)return;
 #ifdef CLASSIC_GTA3
@@ -323,6 +324,7 @@ void updateWorldBlood(std::uint32_t now) {
         } else if(!e.resting)emitGoreBlood(e.point,{0,0,-1},1,true);
     }
     if(fluid)updateFluidBlood(now,fluidElapsed);
+    reportTornBlood(now);
     if(now-worldBloodStats.since>=5000u) {
         if(fluid)reportFluidBlood();
         const auto& s=worldBloodStats;

@@ -237,6 +237,10 @@ bool __fastcall damageHook(Ped* ped, void*, Ped* source, unsigned weapon, float 
                 (before>field<float>(ped,pedHealth) || !wasAlive) &&
                 (firearmWeapon(weapon) || goreHeavyWeapon(weapon) || explosive)) {
                 unsigned count=(fatal ? 12u : 4u)*goreSettings.multiplier;
+                if(explosive && fatal && wasAlive && impact.kind==ragdoll::ImpactKind::Explosion) {
+                    const auto chest=rootBefore+btVector3(0,0,.25f);
+                    blastBlood(chest,blastContext.active ? chest-blastContext.centre : direction,cuts!=0,now,handle);
+                }
                 // Fold the floor event's spray into this impact, respecting
                 // the existing particle cap. The decal still lands separately.
                 if(firearmWeapon(weapon) && worldBloodEvents.markBurst(static_cast<std::uint32_t>(handle),now))

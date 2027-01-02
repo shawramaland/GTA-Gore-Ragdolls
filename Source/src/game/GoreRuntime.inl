@@ -194,12 +194,16 @@ void prepareGore(ActivePed& target,const SkeletonView& skeleton) {
     if (target.physics) target.physics->detach(cuts);
     else target.pendingCutKick|=added;
     for(const auto root:ragdoll::severRoots)if(added&ragdoll::cutBit(root)) {
-        for(const bool fragment:{false,true}){const auto source=woundBloodSource(target,root,fragment);emitGoreBlood(source.point,source.normal*.65f+target.impact.direction*.35f,4u*goreSettings.multiplier);}
+        for(const bool fragment:{false,true}){const auto source=woundBloodSource(target,root,fragment);emitGoreBlood(source.point,source.normal*.65f+target.impact.direction*.35f,
+            // A blast tears several bodies at once and they share one budget of particles.
+            (goreSettings.tornBlood && target.impact.kind==ragdoll::ImpactKind::Explosion ? 2u : 4u)*goreSettings.multiplier);}
     }
+    beginTornBlood(target,added,*address<const std::uint32_t>(gameTime));
     log("Gore committed: separated mesh, broken physical joints, and wound caps.\r\n");
 }
 
 void tickGoreBlood(ActivePed& target,std::uint32_t now) {
+    tickTornBlood(target,now);
     const auto rate=goreSettings.bleedRatePercent;
     if(!goreSettings.blood || !rate)return;
     const auto key=static_cast<std::uint32_t>(target.handle)*2654435761u;
@@ -215,7 +219,7 @@ void tickGoreBlood(ActivePed& target,std::uint32_t now) {
     // Resolve only the selected source when a drop is due. This avoids sampling
     // every wound surface and allocating a source list on every simulation tick.
     unsigned sources=0;
-    for(const auto root:ragdoll::severRoots)if(target.cuts&ragdoll::cutBit(root))sources+=target.orphan ? 1u : 2u;
+    for(const auto root:ragdoll::severRoots)if(target.cuts&ragdoll::cutBit(root))sources+=goreSettings.tornBlood ? (target.orphan ? 0u : 1u) : target.orphan ? 1u : 2u;   // torn pieces bleed by themselves
     const auto elapsed=now-target.bleedAt;target.bleedAt=now;
     if(!sources || !target.bleedClock.advance(elapsed*.001f,sources,goreSettings.bleedSeconds,8,rate*.01f) ||
        !target.dripLimiter.admit(now,rate))return;
@@ -223,7 +227,7 @@ void tickGoreBlood(ActivePed& target,std::uint32_t now) {
     unsigned index=0;
     for(const auto root:ragdoll::severRoots)if(target.cuts&ragdoll::cutBit(root)) {
         for(bool fragment:{false,true}) {
-            if(target.orphan && !fragment)continue;
+            if((target.orphan && !fragment) || (goreSettings.tornBlood && fragment))continue;
             if(index++!=which)continue;
             const auto source=woundBloodSource(target,root,fragment);
             const auto trail=key^((which+1u)*0x9e3779b9u);

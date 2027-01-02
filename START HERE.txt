@@ -1,4 +1,4 @@
-Gore and Ragdolls  |  Classic Ragdolls v0.84
+Gore and Ragdolls  |  Classic Ragdolls v0.85
 
 GTA III and Vice City  |  Classic English PC 1.0
 Requires a working 32-bit ASI loader. Neither game is included.

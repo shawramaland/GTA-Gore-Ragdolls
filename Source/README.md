@@ -1,6 +1,15 @@
-# Classic Ragdolls v0.84 source
+# Classic Ragdolls v0.85 source
 
 For play, use the matching game folder in [Install](../Documentation/INSTALL.txt). Both plugins accept v0.64 through v0.78 settings and target the classic 32-bit Windows English 1.0 releases of Vice City and GTA III. See [gameplay and settings](docs/Gameplay.md) for options and mission checks.
+
+## Blasts and torn-off pieces (v0.85)
+
+Neither game was played for this version. Evidence, from a GTA III v0.84 log: 15 five-second reports contain 55 blast launches. In the 11 of them without a bullet hit (45 launches) there are 0 floor splashes and 0 wall hits, and 216 pours "from a second wound kept out". Vice City v0.84 shows the same in 3 reports with 10 launches.
+
+- `src/TornBlood.h`: what one torn end does, from its movement alone. A trail while it flies, a splat when the fall stops, drips where it lies. Frame rate independent, tested at 25, 30, 60 and 144 FPS. Every piece has a pool account of its own (`pieceOwner`) with a smaller share (`pieceShare`).
+- `src/game/TornBloodRuntime.inl`: `blastBlood` queues splashes from `Damage.inl`, `beginTornBlood` runs when a cut is committed, `tickTornBlood` every update.
+- `LiquidDrops` holds 460 drops instead of 220, and `BodyLoss` 192 accounts instead of 64.
+- `tests/TornBloodTest.cpp`.
 
 ## Separate heads, lost holes, slow start (v0.84)
 

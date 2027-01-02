@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.20)
-project(ClassicRagdolls VERSION 0.84 LANGUAGES CXX)
+project(ClassicRagdolls VERSION 0.85 LANGUAGES CXX)
 set(BULLET_ROOT "" CACHE PATH "Path to a Bullet Physics 3.25 checkout")
 if(MINGW)
     # SSE2 is several times faster than the x87 default. The games call in with a

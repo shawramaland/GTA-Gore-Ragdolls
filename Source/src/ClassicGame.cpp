@@ -10,6 +10,7 @@
 #include "WoundSurface.h"
 #include "BallisticWounds.h"
 #include "LiquidBlood.h"
+#include "TornBlood.h"
 #include "FluidBlood.h"
 #include "TriangleParts.h"
 #include "BloodArt.h"
@@ -586,6 +587,11 @@ struct ActivePed {
     ragdoll::GoreBloodClock bleedClock;
     std::uint32_t bleedAt=0;
     unsigned nextCutDrip=0;
+    // v0.85: torn ends. Kept apart from `handle`, which ends with the native corpse.
+    int tornId=-1;
+    std::array<ragdoll::TornEnd,ragdoll::PartCount> tornPieces;
+    ragdoll::ArterialPulse tornPulse;ragdoll::Part tornStump=ragdoll::Chest;
+    float tornFloor=-1e9f;std::uint32_t tornFloorAt=0;
     std::array<btVector3,ragdoll::PartCount> cutSockets,cutBodyNormals,cutLimbNormals;
     struct ShotWound { bool valid=false; ragdoll::Part part=ragdoll::Chest; btVector3 local{0,0,0}; ragdoll::BulletBleedClock bleed; };
     std::array<ShotWound,4> shotWounds;
@@ -606,8 +612,11 @@ ragdoll::LiquidDrops liquidDrops;
 struct LiquidStats { unsigned streams=0,noStream=0,redirected=0,pulsing=0,beats=0,drips=0,fromTip=0,peak=0; } liquidStats;
 void bleedAtWound(const btVector3& point,std::uint32_t now,std::uint32_t trail,int owner,bool resting);
 void queueWorldBloodHit(const btVector3& point,const btVector3& direction,std::uint32_t now,std::uint32_t source,float strength,bool burstShown=false);
+struct ActivePed;
+void beginTornBlood(ActivePed& target,ragdoll::CutMask added,std::uint32_t now);
+void tickTornBlood(ActivePed& target,std::uint32_t now);
 bool nativeSmallBloodArtReady=false,nativeLargeBloodArtReady=false;
-#define CLASSIC_PLUGIN_VERSION "v0.84"
+#define CLASSIC_PLUGIN_VERSION "v0.85"
 // v0.83: the hand of everybody drawn in one of our poses, for the shots he fires.
 ragdoll::DrawnGuns drawnGuns;
 struct GunLineStats {unsigned shots=0,turned=0;float degrees=0;std::uint32_t since=0;} gunLineStats;
@@ -847,6 +856,7 @@ void __cdecl explosionHook(const Vec3& point, float radius, float power, Ped* cr
 #include "game/CorpseWeapons.inl"
 #include "game/WoundedFire.inl"
 #include "game/WorldBloodRuntime.inl"
+#include "game/TornBloodRuntime.inl"
 #ifdef CLASSIC_GTA3
 #include "game/PrivateBloodIII.inl"
 #endif
